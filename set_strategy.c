@@ -12,39 +12,30 @@
 
 #include "push_swap.h"
 
-static int	value_at_index(t_node *node, int i)
-{
-	while (i--)
-		node = node->next;
-	return (node->value);
-}
-
 static double	measure_disorder(t_node *a)
 {
-	int	i;
-	int	j;
-	int	len;
-	int	total_pairs;
-	int	mistakes;
+	t_node	*left;
+	t_node	*right;
+	size_t	total_pairs;
+	size_t	mistakes;
 
-	len = lst_len(a);
-	i = 0;
 	mistakes = 0;
 	total_pairs = 0;
-	if (len <= 1)
-		return (0.0);
-	while (i < len)
+	left = a;
+	while (left)
 	{
-		j = i + 1;
-		while (j < len)
+		right = left->next;
+		while (right)
 		{
-			if (value_at_index(a, i) > value_at_index(a, j))
+			if (left->value > right->value)
 				++mistakes;
 			++total_pairs;
-			++j;
+			right = right->next;
 		}
-		++i;
+		left = left->next;
 	}
+	if (total_pairs == 0)
+		return (0.0);
 	return ((double)mistakes / total_pairs);
 }
 
@@ -52,43 +43,27 @@ static void	select_adaptive_strategy(t_ps *ps)
 {
 	if (ps->disorder < DISORDER_SIMPLE)
 	{
-		ps->strategy_used = STRATEGY_SIMPLE;
-		ps->strategy_complexity = SIMPLE_COMPLEXITY;
+		ps->strategy_info.complexity = "O(n^2)";
+		ps->strategy_info.sort = selection_sort;
 	}
 	else if (ps->disorder < DISORDER_MEDIUM)
 	{
-		ps->strategy_used = STRATEGY_MEDIUM;
-		ps->strategy_complexity = MEDIUM_COMPLEXITY;
+		ps->strategy_info.complexity = "O(n*sqrt(n))";
+		ps->strategy_info.sort = bucket_sort;
 	}
 	else
 	{
-		ps->strategy_used = STRATEGY_COMPLEX;
-		ps->strategy_complexity = COMPLEX_COMPLEXITY;
+		ps->strategy_info.complexity = "O(n log n)";
+		ps->strategy_info.sort = radix_sort;
 	}
-	
 }
 
 void	set_strategy(t_ps *ps)
 {
-	ps->disorder = measure_disorder(ps);
-	if (ps->strategy_used == STRATEGY_SIMPLE)
-	{
-		ps->strategy_name = SIMPLE_STRATEGY_NAME;
-		ps->strategy_complexity = SIMPLE_COMPLEXITY;
-	}
-	else if (ps->strategy_used == STRATEGY_MEDIUM)
-	{
-		ps->strategy_name = MEDIUM_STRATEGY_NAME;
-		ps->strategy_complexity = MEDIUM_COMPLEXITY;
-	}
-	else if (ps->strategy_used == STRATEGY_COMPLEX)
-	{
-		ps->strategy_name = COMPLEX_STRATEGY_NAME;
-		ps->strategy_complexity = COMPLEX_COMPLEXITY;
-	}
-	else
-	{
-		ps->strategy_name = ADAPTIVE_STRATEGY_NAME;
-		select_adaptive_strategy(ps);
-	}
+	ps->disorder = measure_disorder(ps->a);
+	if (!ps->strategy_info.flag)
+		ps->strategy_info = g_strategies[STRATEGY_ADAPTIVE];
+	if (ps->strategy_info.sort != NULL)
+		return ;
+	select_adaptive_strategy(ps);
 }

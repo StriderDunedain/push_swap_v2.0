@@ -17,23 +17,15 @@ int	main(int argc, const char **argv)
 	t_ps	ps;
 
 	ft_bzero(&ps, sizeof(ps));
-	if (!parse(argc, argv))
+	if (!parse(&ps, argc, argv))
 	{
 		free_lists(&ps);
 		print_error();
 		return (1);
 	}
 	set_strategy(&ps);
-	if (!is_sorted(&ps.a))
-	{
-		assign_ranks(&ps);
-		if (ps.strategy_used == STRATEGY_SIMPLE)
-			;
-		else if (ps.strategy_used == STRATEGY_MEDIUM)
-			;
-		else
-			;
-	}
+	if (!is_sorted(ps.a))
+		ps.strategy_info.sort(&ps);
 	if (ps.bench)
 		print_bench(&ps);
 	free_lists(&ps);
