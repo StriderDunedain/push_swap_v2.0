@@ -3,18 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 00:00:00 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/12 07:47:48 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
 #include "get_next_line/get_next_line.h"
 #include "push_swap.h"
 
-const t_op_info	g_operations[OPS_TOTAL] = {
+static const t_op_info	g_operations[OPS_TOTAL] = {
 {"sa", sa},
 {"sb", sb},
 {"ss", ss},

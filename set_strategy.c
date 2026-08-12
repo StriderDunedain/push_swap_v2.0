@@ -58,11 +58,25 @@ static void	select_adaptive_strategy(t_ps *ps)
 	}
 }
 
+static t_strategy_info	adaptive_strategy(void)
+{
+	size_t	i;
+
+	i = 0;
+	while (g_strategies[i].flag)
+	{
+		if (g_strategies[i].adaptive)
+			return (g_strategies[i]);
+		++i;
+	}
+	return ((t_strategy_info){NULL, NULL, NULL, NULL, false});
+}
+
 void	set_strategy(t_ps *ps)
 {
 	ps->disorder = measure_disorder(ps->a);
 	if (!ps->strategy_info.flag)
-		ps->strategy_info = g_strategies[STRATEGY_ADAPTIVE];
+		ps->strategy_info = adaptive_strategy();
 	if (ps->strategy_info.sort != NULL)
 		return ;
 	select_adaptive_strategy(ps);

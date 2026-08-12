@@ -13,29 +13,36 @@
 #include "push_swap.h"
 
 const t_strategy_info	g_strategies[] = {
-[STRATEGY_SIMPLE] = {"--simple", "Simple", "O(n^2)", selection_sort},
-[STRATEGY_MEDIUM] = {"--medium", "Medium", "O(n*sqrt(n))", bucket_sort},
-[STRATEGY_COMPLEX] = {"--complex", "Complex", "O(n log n)", radix_sort},
-[STRATEGY_ADAPTIVE] = {"--adaptive", "Adaptive", NULL, NULL}
+{"--simple", "Simple", "O(n^2)", selection_sort, false},
+{"--medium", "Medium", "O(n*sqrt(n))", bucket_sort, false},
+{"--complex", "Complex", "O(n log n)", radix_sort, false},
+{"--adaptive", "Adaptive", NULL, NULL, true},
+{NULL, NULL, NULL, NULL, false}
 };
 
-bool	set_strategy_from_flag(t_ps *ps, const char *flag)
+static const t_strategy_info	*find_strategy(const char *flag)
 {
 	size_t	i;
 
-	if (!flag)
-		return (false);
-	i = STRATEGY_SIMPLE;
-	while (i <= STRATEGY_ADAPTIVE)
+	i = 0;
+	while (g_strategies[i].flag)
 	{
 		if (ft_strcmp(flag, g_strategies[i].flag) == 0)
-		{
-			if (ps->strategy_info.flag)
-				return (false);
-			ps->strategy_info = g_strategies[i];
-			return (true);
-		}
+			return (&g_strategies[i]);
 		++i;
 	}
-	return (false);
+	return (NULL);
+}
+
+bool	set_strategy_from_flag(t_ps *ps, const char *flag)
+{
+	const t_strategy_info	*strategy;
+
+	if (!flag)
+		return (false);
+	strategy = find_strategy(flag);
+	if (!strategy || ps->strategy_info.flag)
+		return (false);
+	ps->strategy_info = *strategy;
+	return (true);
 }

@@ -16,15 +16,6 @@
 # include <stdbool.h>
 # include <stddef.h>
 
-typedef enum e_strategy
-{
-	STRATEGY_NONE,
-	STRATEGY_SIMPLE,
-	STRATEGY_MEDIUM,
-	STRATEGY_COMPLEX,
-	STRATEGY_ADAPTIVE
-}	t_strategy;
-
 typedef enum e_op
 {
 	SA,
@@ -65,6 +56,7 @@ typedef struct s_strategy_info
 	const char	*name;
 	const char	*complexity;
 	t_sort_fn	sort;
+	bool		adaptive;
 }	t_strategy_info;
 
 struct s_ps
