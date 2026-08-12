@@ -63,19 +63,12 @@ bool	ft_atol(const char *str, long *num)
 	return (parse_long_digits(str, limit, sign, num));
 }
 
-bool inline	ft_isspace(const char *arg)
+bool	ft_isspace(char c)
 {
 	return (
-		*arg == ' ' || *arg == '\n' || *arg == '\t'
-		|| *arg == '\v' || *arg == '\f' || *arg == '\r'
+		c == ' ' || c == '\n' || c == '\t'
+		|| c == '\v' || c == '\f' || c == '\r'
 	);
-}
-
-bool	arg_is_empty(const char *arg)
-{
-	while (ft_isspace(arg))
-		++arg;
-	return (*arg);
 }
 
 bool	is_numerical(const char *value)
