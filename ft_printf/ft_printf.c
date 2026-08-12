@@ -37,9 +37,11 @@ int	spec_handler(va_list *lst, const char **str, int fd)
 	else if (c == 'u')
 		return (print_ubase(fd, va_arg(*lst, unsigned int), DEC_BASE, DEC));
 	else if (c == 'x')
-		return (print_ubase(fd, va_arg(*lst, unsigned int), HEX_BASE, HEX_LOWER));
+		return (print_ubase(fd, va_arg(*lst, unsigned int),
+				HEX_BASE, HEX_LOWER));
 	else if (c == 'X')
-		return (print_ubase(fd, va_arg(*lst, unsigned int), HEX_BASE, HEX_UPPER));
+		return (print_ubase(fd, va_arg(*lst, unsigned int),
+				HEX_BASE, HEX_UPPER));
 	return (print_char(fd, c));
 }
 

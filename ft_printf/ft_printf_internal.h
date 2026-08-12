@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_INTERNAL
-# define FT_PRINTF_INTERNAL
+#ifndef FT_PRINTF_INTERNAL_H
+# define FT_PRINTF_INTERNAL_H
 
 # include <unistd.h>
 # include <stdarg.h>
@@ -29,7 +29,7 @@
 # define ERROR -1
 
 /* handle conversion */
-int	spec_handler(int fd, va_list *lst, const char **str);
+int	spec_handler(va_list *lst, const char **str, int fd);
 
 /* print conversion */
 int	print_str(int fd, const char *str);
