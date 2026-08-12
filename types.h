@@ -13,6 +13,9 @@
 #ifndef TYPES_H
 # define TYPES_H
 
+# include <stdbool.h>
+# include <stddef.h>
+
 typedef enum e_strategy
 {
 	STRATEGY_NONE,
@@ -35,33 +38,46 @@ typedef enum e_op
 	RRA,
 	RRB,
 	RRR,
-
-	OPS_TOTAL
+	OPS_TOTAL,
+	OPS_COUNT
 }	t_op;
+
+typedef struct s_ps	t_ps;
+typedef void		(*t_sort_fn)(t_ps *ps);
+typedef void		(*t_op_fn)(t_ps *ps);
+
+typedef struct s_op_info
+{
+	const char	*string;
+	t_op_fn		function;
+}	t_op_info;
 
 typedef struct s_node
 {
-	int		index;
-	int		value;
-	t_node	*next;
+	int				index;
+	int				value;
+	struct s_node	*next;
 }	t_node;
 
-
-typedef struct s_ps
+typedef struct s_strategy_info
 {
-	const char	*strategy_name;
-	const char	*strategy_complexity;
-	t_strategy	strategy_used;
+	const char	*flag;
+	const char	*name;
+	const char	*complexity;
+	t_sort_fn	sort;
+}	t_strategy_info;
 
-	double		disorder;
-
-	t_node		*a;
-	t_node		*b;
-
-	int			ops[OPS_TOTAL];
-
-	bool		bench;
-	bool		checker_mode;
-}	t_ps;
+struct s_ps
+{
+	t_strategy_info	strategy_info;
+	double			disorder;
+	t_node			*a;
+	t_node			*a_tail;
+	t_node			*b;
+	t_node			*b_tail;
+	int				ops[OPS_COUNT];
+	bool			bench;
+	bool			checker_mode;
+};
 
 #endif
