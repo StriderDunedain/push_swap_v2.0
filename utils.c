@@ -27,11 +27,15 @@ void	free_lists(t_ps *ps)
 {
 	free_lst(ps->a);
 	free_lst(ps->b);
+	ps->a = NULL;
+	ps->a_tail = NULL;
+	ps->b = NULL;
+	ps->b_tail = NULL;
 }
 
 void	print_error(void)
 {
-	ft_printf(STDOUT_FILENO, PS_ERROR_MSG);
+	ft_printf(STDERR_FILENO, PS_ERROR_MSG);
 }
 
 void	ft_bzero(void *s, size_t n)
