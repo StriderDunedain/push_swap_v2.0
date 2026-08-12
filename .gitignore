@@ -28,7 +28,11 @@
 *.so.*
 *.dylib
 
+compile_commands.json
+
 # Executables
+checker
+push_swap
 *.exe
 *.out
 *.app
