@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 01:01:25 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 11:46:37 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 21:46:34 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,7 @@ int	main(int argc, const char **argv)
 
 	ft_bzero(&ps, sizeof(ps));
 	if (!parse(&ps, argc, argv))
-	{
-		free_lists(&ps);
-		print_error();
-		return (1);
-	}
+		return (fail(&ps));
 	set_strategy(&ps);
 	if (!is_sorted(ps.a))
 		ps.strategy_info.sort(&ps);

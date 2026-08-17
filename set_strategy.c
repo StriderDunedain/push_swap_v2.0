@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   set_strategy.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 04:45:37 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 05:07:32 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 21:57:18 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,10 @@ static t_strategy_info	adaptive_strategy(void)
 	size_t	i;
 
 	i = 0;
-	while (g_strategies[i].flag)
+	while (i < g_strategies.length)
 	{
-		if (g_strategies[i].adaptive)
-			return (g_strategies[i]);
+		if (g_strategies.items[i].adaptive)
+			return (g_strategies.items[i]);
 		++i;
 	}
 	return ((t_strategy_info){NULL, NULL, NULL, NULL, false});
@@ -77,7 +77,7 @@ void	set_strategy(t_ps *ps)
 	ps->disorder = measure_disorder(ps->a);
 	if (!ps->strategy_info.flag)
 		ps->strategy_info = adaptive_strategy();
-	if (ps->strategy_info.sort != NULL)
+	if (!ps->strategy_info.adaptive)
 		return ;
 	select_adaptive_strategy(ps);
 }

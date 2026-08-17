@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 12:17:43 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 12:18:14 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 22:00:06 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,12 @@ typedef struct s_strategy_info
 	t_sort_fn	sort;
 	bool		adaptive;
 }	t_strategy_info;
+
+typedef struct s_strategy_table
+{
+	const t_strategy_info	*items;
+	size_t					length;
+}	t_strategy_table;
 
 struct s_ps
 {

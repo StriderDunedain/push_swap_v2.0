@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 01:03:58 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 15:30:39 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 21:47:34 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@
 # define PS_ERROR_MSG "Error\n"
 
 void	print_bench(t_ps *ps);
+int		fail(t_ps *ps);
 
 #endif

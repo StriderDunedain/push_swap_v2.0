@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 07:47:48 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 21:48:43 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ static bool	read_operations(t_ps *ps)
 	return (true);
 }
 
-static int	fail(t_ps *ps)
+int	fail(t_ps *ps)
 {
 	free_lists(ps);
 	print_error();

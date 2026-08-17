@@ -3,21 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   strategy_info.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <eldritch.coder@gmail.com>        +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/11 19:07:22 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/17 22:02:19 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-const t_strategy_info	g_strategies[] = {
+static const t_strategy_info	g_strategy_items[] = {
 {"--simple", "Simple", "O(n^2)", selection_sort, false},
 {"--medium", "Medium", "O(n*sqrt(n))", bucket_sort, false},
 {"--complex", "Complex", "O(n log n)", radix_sort, false},
-{"--adaptive", "Adaptive", NULL, NULL, true},
-{NULL, NULL, NULL, NULL, false}
+{"--adaptive", "Adaptive", NULL, NULL, true}
+};
+
+const t_strategy_table			g_strategies = {
+	.items = g_strategy_items,
+	.length = sizeof(g_strategy_items) / sizeof(g_strategy_items[0])
 };
 
 static const t_strategy_info	*find_strategy(const char *flag)
@@ -25,10 +29,10 @@ static const t_strategy_info	*find_strategy(const char *flag)
 	size_t	i;
 
 	i = 0;
-	while (g_strategies[i].flag)
+	while (i < g_strategies.length)
 	{
-		if (ft_strcmp(flag, g_strategies[i].flag) == 0)
-			return (&g_strategies[i]);
+		if (ft_strcmp(flag, g_strategies.items[i].flag) == 0)
+			return (&g_strategies.items[i]);
 		++i;
 	}
 	return (NULL);

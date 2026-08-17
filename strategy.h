@@ -18,7 +18,7 @@
 # define DISORDER_SIMPLE 0.2
 # define DISORDER_MEDIUM 0.5
 
-extern const t_strategy_info	g_strategies[];
+extern const t_strategy_table	g_strategies;
 
 bool					set_strategy_from_flag(t_ps *ps, const char *flag);
 void					set_strategy(t_ps *ps);
