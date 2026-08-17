@@ -1,93 +1,123 @@
 # push_swap_v2.0
 
-A [second take](https://github.com/StriderDunedain/push_swap) on 42's `push_swap`, built around one idea:
+A rewrite of my original 42 **push_swap**, built to compare different sorting strategies and choose between them based on the input.
 
-> **Keep the program flow the same, let the input decide which strategy runs.**
+## How it works
 
-`push_swap` asks you to sort integers using two stacks and a restricted set of operations. My first implementation was mainly about solving that problem. This version became an experiment in making different solutions easy to plug in, select, and compare.
+The project currently implements:
 
-## Table-driven strategies
+* **Selection sort** — simple inputs
+* **Bucket sort** — medium cases
+* **Radix sort** — larger / more disordered inputs
+* **Adaptive mode** — measures inversion density and selects a strategy automatically
 
-Instead of teaching the rest of the program about every sorting algorithm, each strategy is described in one place:
+## Architecture
 
-```c
-const t_strategy_info g_strategies[] = {
-    {"--simple",   "Simple",   "O(n^2)",       selection_sort, false},
-    {"--medium",   "Medium",   "O(n*sqrt(n))", bucket_sort,    false},
-    {"--complex",  "Complex",  "O(n log n)",   radix_sort,     false},
-    {"--adaptive", "Adaptive", NULL,            NULL,           true},
-    {NULL, NULL, NULL, NULL, false}
-};
-```
+Sorting algorithms are treated as **data**, not hard-coded branches.
 
-A strategy carries its name, command-line flag, complexity, and implementation.
-
-Once one has been selected, the rest of the program does not care which algorithm is behind it:
+Each strategy stores its metadata and sorting function in a table:
 
 ```c
-ps.strategy_info.sort(&ps);
+typedef struct s_strategy_table
+{
+    const t_strategy_info *items;
+    size_t                length;
+} t_strategy_table;
 ```
 
-Adding another strategy therefore means implementing it and describing it, rather than adding another special case throughout the codebase.
+The rest of the program only needs to select a strategy and run:
 
-## Adaptive selection
-
-`--adaptive` chooses a strategy from the input itself.
-
-Before sorting, the program measures **disorder** using the proportion of inverted pairs in the input. A simple decision then maps that value to one of the available algorithms.
-
-```text
-input
-  ↓
-measure disorder
-  ↓
-choose strategy
-  ↓
-sort through the same interface
+```c
+strategy->sort(ps);
 ```
 
-The current thresholds are deliberately simple heuristics. The important part is that **measurement, strategy selection, and the sorting implementations are separate**, so one can change without rewriting the others.
+This keeps algorithm selection separate from implementation and makes strategies easy to add, replace and benchmark.
 
-## Measure it
-
-With `--bench`, the program also records what happened:
-
-```text
-[bench] disorder:  63.21%
-[bench] strategy:  Complex / O(n log n)
-[bench] total_ops: ...
-[bench] sa: ... sb: ... ss: ... pa: ... pb: ...
-[bench] ra: ... rb: ... rr: ... rra: ... rrb: ... rrr: ...
-```
-
-This makes it possible to compare strategies using the quantity that actually matters in `push_swap`: **the number of operations they produce**.
-
-## Usage
-
-```bash
-make
-
-./push_swap --simple   8 2 5 1 7 3 6 4
-./push_swap --medium   8 2 5 1 7 3 6 4
-./push_swap --complex  8 2 5 1 7 3 6 4
-
-# Let the input choose
-./push_swap --adaptive 8 2 5 1 7 3 6 4
-
-# Inspect the decision and generated operations
-./push_swap --adaptive --bench 8 2 5 1 7 3 6 4
-```
-
-## Why a second version?
-
-My first `push_swap` was about implementing a sorting solution.
-
-This one was about making that solution **easy to change and experiment with**.
-
-It is a small project, but it gave me a pattern I kept coming back to: put interchangeable implementations behind a common interface, represent their differences as data, and make enough of the program observable that different choices can actually be compared.
-
-That same idea later became part of the design of [process-bench](https://github.com/StriderDunedain/process-bench), where different discovery algorithms share the same experimental infrastructure.
+Also includes a **checker** and **operation benchmarking**.
 
 ---
 
-`push_swap` is part of the [42](https://42.fr/) curriculum.
+## Usage
+
+Adaptive mode is the default:
+
+```bash
+./push_swap 4 8 1 6 2
+```
+
+Or choose explicitly:
+
+```bash
+./push_swap --simple  4 8 1 6 2
+./push_swap --medium  4 8 1 6 2
+./push_swap --complex 4 8 1 6 2
+```
+
+## Benchmarking
+
+```bash
+./push_swap --bench 4 8 1 6 2
+./push_swap --complex --bench 4 8 1 6 2
+```
+
+Bench mode reports the selected strategy, input disorder, total operation count and per-operation statistics.
+
+This makes strategies directly comparable on the same input.
+
+## Design
+
+### Adaptive selection
+
+Input disorder is measured using **inversion density** and mapped to a sorting strategy.
+
+```text
+sorted -> low disorder -> selection
+        -> medium      -> bucket
+        -> high        -> radix
+```
+
+The selection policy is separate from the sorting implementations.
+
+### Rank compression
+
+Algorithms work on ranks instead of raw values:
+
+```text
+values:  42  -5  900  7
+ranks:    2   0    3  1
+```
+
+Every input therefore becomes `0 .. n - 1`, simplifying bucket and radix sorting.
+
+### Strategy table
+
+Strategies are stored as `items + length`, with no sentinel value.
+
+Combined with function-pointer dispatch:
+
+```c
+strategy->sort(ps);
+```
+
+this keeps strategy-specific logic out of the rest of the program.
+
+### Shared operations
+
+Sorting, benchmarking and checker execution use the same stack-operation layer, keeping behavior and accounting consistent.
+
+## Checker
+
+```bash
+make checker
+
+ARG="4 8 1 6 2"
+./push_swap $ARG | ./checker $ARG
+```
+
+Returns `OK` when the generated operation sequence sorts the input.
+
+## Why v2.0?
+
+The first version was about solving `push_swap`.
+
+This one is about making the algorithm **interchangeable, measurable and selectable from the input itself**.
