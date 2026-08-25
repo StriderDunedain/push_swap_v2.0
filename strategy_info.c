@@ -12,27 +12,31 @@
 
 #include "push_swap.h"
 
-static const t_strategy_info	g_strategy_items[] = {
-{"--simple", "Simple", "O(n^2)", selection_sort, false},
-{"--medium", "Medium", "O(n*sqrt(n))", bucket_sort, false},
-{"--complex", "Complex", "O(n log n)", radix_sort, false},
-{"--adaptive", "Adaptive", NULL, NULL, true}
-};
+const t_strategy_table	*strategy_table(void)
+{
+	static const t_strategy_info	items[] = {
+	{"--simple", "Simple", "O(n^2)", selection_sort, false},
+	{"--medium", "Medium", "O(n*sqrt(n))", bucket_sort, false},
+	{"--complex", "Complex", "O(n log n)", radix_sort, false},
+	{"--adaptive", "Adaptive", NULL, NULL, true}
+	};
+	static const t_strategy_table	table = {
+		.items = items,
+		.length = sizeof(items) / sizeof(items[0])
+	};
 
-const t_strategy_table			g_strategies = {
-	.items = g_strategy_items,
-	.length = sizeof(g_strategy_items) / sizeof(g_strategy_items[0])
-};
+	return (&table);
+}
 
 static const t_strategy_info	*find_strategy(const char *flag)
 {
 	size_t	i;
 
 	i = 0;
-	while (i < g_strategies.length)
+	while (i < strategy_table()->length)
 	{
-		if (ft_strcmp(flag, g_strategies.items[i].flag) == 0)
-			return (&g_strategies.items[i]);
+		if (ft_strcmp(flag, strategy_table()->items[i].flag) == 0)
+			return (&strategy_table()->items[i]);
 		++i;
 	}
 	return (NULL);

@@ -43,6 +43,12 @@ typedef struct s_op_info
 	t_op_fn		function;
 }	t_op_info;
 
+typedef struct s_op_table
+{
+	const t_op_info	*items;
+	size_t			length;
+}	t_op_table;
+
 typedef struct s_node
 {
 	int				index;

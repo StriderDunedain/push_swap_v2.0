@@ -15,6 +15,8 @@ SRC := main.c \
 	radix_sort.c \
 	sort_utils.c \
 	strategy_info.c \
+	operations.c \
+	error.c \
 	utils.c \
 	linked_list/linked_list_atomics.c \
 	linked_list/linked_list.c \

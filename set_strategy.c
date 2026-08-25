@@ -63,10 +63,10 @@ static t_strategy_info	adaptive_strategy(void)
 	size_t	i;
 
 	i = 0;
-	while (i < g_strategies.length)
+	while (i < strategy_table()->length)
 	{
-		if (g_strategies.items[i].adaptive)
-			return (g_strategies.items[i]);
+		if (strategy_table()->items[i].adaptive)
+			return (strategy_table()->items[i]);
 		++i;
 	}
 	return ((t_strategy_info){NULL, NULL, NULL, NULL, false});

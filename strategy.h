@@ -18,8 +18,7 @@
 # define DISORDER_SIMPLE 0.2
 # define DISORDER_MEDIUM 0.5
 
-extern const t_strategy_table	g_strategies;
-
+const t_strategy_table	*strategy_table(void);
 bool					set_strategy_from_flag(t_ps *ps, const char *flag);
 void					set_strategy(t_ps *ps);
 void					selection_sort(t_ps *ps);

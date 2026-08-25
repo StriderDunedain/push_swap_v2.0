@@ -11,21 +11,8 @@
 /* ************************************************************************** */
 
 #include "get_next_line/get_next_line.h"
+#include "operations.h"
 #include "push_swap.h"
-
-static const t_op_info	g_operations[OPS_TOTAL] = {
-{"sa", sa},
-{"sb", sb},
-{"ss", ss},
-{"pa", pa},
-{"pb", pb},
-{"ra", ra},
-{"rb", rb},
-{"rr", rr},
-{"rra", rra},
-{"rrb", rrb},
-{"rrr", rrr}
-};
 
 static void	strip_newline(char *line)
 {
@@ -40,15 +27,15 @@ static void	strip_newline(char *line)
 
 static bool	execute_op(t_ps *ps, char *line)
 {
-	int	i;
+	size_t	i;
 
 	strip_newline(line);
 	i = 0;
-	while (i < OPS_TOTAL)
+	while (i < operation_table()->length)
 	{
-		if (ft_strcmp(line, g_operations[i].string) == 0)
+		if (ft_strcmp(line, operation_table()->items[i].string) == 0)
 		{
-			g_operations[i].function(ps);
+			operation_table()->items[i].function(ps);
 			return (true);
 		}
 		++i;
@@ -72,13 +59,6 @@ static bool	read_operations(t_ps *ps)
 		line = get_next_line(STDIN_FILENO);
 	}
 	return (true);
-}
-
-int	fail(t_ps *ps)
-{
-	free_lists(ps);
-	print_error();
-	return (1);
 }
 
 int	main(int argc, const char **argv)
