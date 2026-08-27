@@ -15,7 +15,7 @@
 
 const t_op_table	*operation_table(void)
 {
-	static const t_op_info	items[OPS_TOTAL] = {
+	static const t_op_info	entries[OPS_TOTAL] = {
 	{"sa", sa},
 	{"sb", sb},
 	{"ss", ss},
@@ -29,8 +29,8 @@ const t_op_table	*operation_table(void)
 	{"rrr", rrr}
 	};
 	static const t_op_table	table = {
-		.items = items,
-		.length = sizeof(items) / sizeof(items[0])
+		.items = entries,
+		.length = sizeof(entries) / sizeof(entries[0])
 	};
 
 	return (&table);

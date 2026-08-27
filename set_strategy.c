@@ -60,13 +60,15 @@ static void	select_adaptive_strategy(t_ps *ps)
 
 static t_strategy_info	adaptive_strategy(void)
 {
-	size_t	i;
+	const t_strategy_table	*table;
+	size_t					i;
 
+	table = strategy_table();
 	i = 0;
-	while (i < strategy_table()->length)
+	while (i < table->length)
 	{
-		if (strategy_table()->items[i].adaptive)
-			return (strategy_table()->items[i]);
+		if (table->items[i].adaptive)
+			return (table->items[i]);
 		++i;
 	}
 	return ((t_strategy_info){NULL, NULL, NULL, NULL, false});

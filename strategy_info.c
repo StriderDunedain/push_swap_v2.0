@@ -14,29 +14,31 @@
 
 const t_strategy_table	*strategy_table(void)
 {
-	static const t_strategy_info	items[] = {
+	static const t_strategy_info	entries[] = {
 	{"--simple", "Simple", "O(n^2)", selection_sort, false},
 	{"--medium", "Medium", "O(n*sqrt(n))", bucket_sort, false},
 	{"--complex", "Complex", "O(n log n)", radix_sort, false},
 	{"--adaptive", "Adaptive", NULL, NULL, true}
 	};
 	static const t_strategy_table	table = {
-		.items = items,
-		.length = sizeof(items) / sizeof(items[0])
+		.items = entries,
+		.length = sizeof(entries) / sizeof(entries[0])
 	};
 
 	return (&table);
 }
 
-static const t_strategy_info	*find_strategy(const char *flag)
+static const t_strategy_info	*lookup_strategy(const char *flag)
 {
-	size_t	i;
+	const t_strategy_table	*table;
+	size_t					i;
 
+	table = strategy_table();
 	i = 0;
-	while (i < strategy_table()->length)
+	while (i < table->length)
 	{
-		if (ft_strcmp(flag, strategy_table()->items[i].flag) == 0)
-			return (&strategy_table()->items[i]);
+		if (ft_strcmp(flag, table->items[i].flag) == 0)
+			return (&table->items[i]);
 		++i;
 	}
 	return (NULL);
@@ -48,7 +50,7 @@ bool	set_strategy_from_flag(t_ps *ps, const char *flag)
 
 	if (!flag)
 		return (false);
-	strategy = find_strategy(flag);
+	strategy = lookup_strategy(flag);
 	if (!strategy || ps->strategy_info.flag)
 		return (false);
 	ps->strategy_info = *strategy;

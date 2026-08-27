@@ -27,15 +27,17 @@ static void	strip_newline(char *line)
 
 static bool	execute_op(t_ps *ps, char *line)
 {
-	size_t	i;
+	const t_op_table	*table;
+	size_t				i;
 
 	strip_newline(line);
+	table = operation_table();
 	i = 0;
-	while (i < operation_table()->length)
+	while (i < table->length)
 	{
-		if (ft_strcmp(line, operation_table()->items[i].string) == 0)
+		if (ft_strcmp(line, table->items[i].string) == 0)
 		{
-			operation_table()->items[i].function(ps);
+			table->items[i].function(ps);
 			return (true);
 		}
 		++i;
