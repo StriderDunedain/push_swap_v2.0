@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 12:17:43 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/27 13:25:28 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 15:20:00 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ typedef enum e_op
 	OPS_COUNT
 }	t_op;
 
-typedef struct s_ps	t_info;
-typedef void		(*t_sort_fn)(t_info *push_swap);
-typedef void		(*t_op_fn)(t_info *push_swap);
+typedef struct s_info	t_info;
+typedef void			(*t_sort_fn)(t_info *push_swap);
+typedef void			(*t_op_fn)(t_info *push_swap);
 
 typedef struct s_op_info
 {
@@ -71,7 +71,7 @@ typedef struct s_strategy_table
 	size_t					length;
 }	t_strategy_table;
 
-struct s_ps
+struct s_info
 {
 	t_strategy_info	strategy_info;
 	double			disorder;
