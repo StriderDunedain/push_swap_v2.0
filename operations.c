@@ -35,3 +35,10 @@ const t_op_table	*operation_table(void)
 
 	return (&table);
 }
+
+const t_op_info	*operation_info(t_op op)
+{
+	if (op < 0 || (size_t)op >= operation_table()->length)
+		return (NULL);
+	return (&operation_table()->items[op]);
+}

@@ -16,5 +16,6 @@
 # include "types.h"
 
 const t_op_table	*operation_table(void);
+const t_op_info		*operation_info(t_op op);
 
 #endif

@@ -10,23 +10,23 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "linked_list.h"
 
 void	sa(t_ps *ps)
 {
 	swap_top_two_nodes(&ps->a, &ps->a_tail);
-	record_op(ps, SA, "sa");
+	record_op(ps, SA);
 }
 
 void	sb(t_ps *ps)
 {
 	swap_top_two_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, SB, "sb");
+	record_op(ps, SB);
 }
 
 void	ss(t_ps *ps)
 {
 	swap_top_two_nodes(&ps->a, &ps->a_tail);
 	swap_top_two_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, SS, "ss");
+	record_op(ps, SS);
 }

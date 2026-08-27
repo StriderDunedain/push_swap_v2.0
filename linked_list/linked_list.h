@@ -15,7 +15,7 @@
 
 # include "../types.h"
 
-void	record_op(t_ps *ps, t_op op, const char *name);
+void	record_op(t_ps *ps, t_op op);
 bool	add_to_stack(t_ps *ps, int value);
 void	free_lst(t_node *node);
 void	swap_top_two_nodes(t_node **stack_head, t_node **stack_tail);

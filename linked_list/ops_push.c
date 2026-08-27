@@ -10,16 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "linked_list.h"
 
 void	pa(t_ps *ps)
 {
 	push_top_node(&ps->b, &ps->b_tail, &ps->a, &ps->a_tail);
-	record_op(ps, PA, "pa");
+	record_op(ps, PA);
 }
 
 void	pb(t_ps *ps)
 {
 	push_top_node(&ps->a, &ps->a_tail, &ps->b, &ps->b_tail);
-	record_op(ps, PB, "pb");
+	record_op(ps, PB);
 }

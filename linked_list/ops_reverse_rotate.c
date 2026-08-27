@@ -10,23 +10,23 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "linked_list.h"
 
 void	rra(t_ps *ps)
 {
 	reverse_rotate_nodes(&ps->a, &ps->a_tail);
-	record_op(ps, RRA, "rra");
+	record_op(ps, RRA);
 }
 
 void	rrb(t_ps *ps)
 {
 	reverse_rotate_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, RRB, "rrb");
+	record_op(ps, RRB);
 }
 
 void	rrr(t_ps *ps)
 {
 	reverse_rotate_nodes(&ps->a, &ps->a_tail);
 	reverse_rotate_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, RRR, "rrr");
+	record_op(ps, RRR);
 }

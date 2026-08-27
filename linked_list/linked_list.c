@@ -10,16 +10,26 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include <unistd.h>
+
+#include "../ft_printf/ft_printf.h"
+#include "../operations.h"
+#include "../types.h"
+#include "linked_list.h"
 #include <stdbool.h>
 #include <stdlib.h>
 
-void	record_op(t_ps *ps, t_op op, const char *name)
+void	record_op(t_ps *ps, t_op op)
 {
+	const t_op_info	*info;
+
+	info = operation_info(op);
+	if (!info)
+		return ;
 	ps->ops[op]++;
 	ps->ops[OPS_TOTAL]++;
 	if (!ps->checker_mode)
-		ft_printf(STDOUT_FILENO, "%s\n", name);
+		ft_printf(STDOUT_FILENO, "%s\n", info->string);
 }
 
 static bool	has_duplicate(t_node *node, int value)
