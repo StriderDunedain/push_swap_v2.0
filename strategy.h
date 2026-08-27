@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   strategy.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/11 00:00:00 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:40:23 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,11 @@
 # define DISORDER_MEDIUM 0.5
 
 const t_strategy_table	*strategy_table(void);
-bool					set_strategy_from_flag(t_ps *ps, const char *flag);
-void					set_strategy(t_ps *ps);
-void					selection_sort(t_ps *ps);
-void					bucket_sort(t_ps *ps);
-void					radix_sort(t_ps *ps);
+bool					set_strategy_from_flag(t_info *push_swap,
+							const char *flag);
+void					select_strategy(t_info *push_swap);
+void					selection_sort(t_info *push_swap);
+void					bucket_sort(t_info *push_swap);
+void					radix_sort(t_info *push_swap);
 
 #endif

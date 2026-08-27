@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bucket_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 00:00:00 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:19:49 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,62 +45,62 @@ static int	position_of_max(t_node *stack)
 	return (best_position);
 }
 
-static void	push_window_to_b(t_ps *ps, int window)
+static void	push_window_to_b(t_info *push_swap, int window)
 {
 	int	b_size;
 
 	b_size = 0;
-	while (ps->a)
+	while (push_swap->a)
 	{
-		if (ps->a->index <= b_size)
+		if (push_swap->a->index <= b_size)
 		{
-			pb(ps);
-			if (ps->b->next)
-				rb(ps);
+			pb(push_swap);
+			if (push_swap->b->next)
+				rb(push_swap);
 			++b_size;
 		}
-		else if (ps->a->index <= b_size + window)
+		else if (push_swap->a->index <= b_size + window)
 		{
-			pb(ps);
+			pb(push_swap);
 			++b_size;
 		}
 		else
-			ra(ps);
+			ra(push_swap);
 	}
 }
 
-static void	pull_max_to_a(t_ps *ps)
+static void	pull_max_to_a(t_info *push_swap)
 {
 	int	position;
 	int	size;
 
-	while (ps->b)
+	while (push_swap->b)
 	{
-		position = position_of_max(ps->b);
-		size = stack_size(ps->b);
+		position = position_of_max(push_swap->b);
+		size = stack_size(push_swap->b);
 		if (position <= size / 2)
 			while (position-- > 0)
-				rb(ps);
+				rb(push_swap);
 		else
 		{
 			position = size - position;
 			while (position-- > 0)
-				rrb(ps);
+				rrb(push_swap);
 		}
-		pa(ps);
+		pa(push_swap);
 	}
 }
 
-void	bucket_sort(t_ps *ps)
+void	bucket_sort(t_info *push_swap)
 {
 	int	size;
 	int	window;
 
-	assign_ranks(ps->a);
-	size = stack_size(ps->a);
+	assign_ranks(push_swap->a);
+	size = stack_size(push_swap->a);
 	if (size < 2)
 		return ;
 	window = int_sqrt(size) * 13 / 10 + 1;
-	push_window_to_b(ps, window);
-	pull_max_to_a(ps);
+	push_window_to_b(push_swap, window);
+	pull_max_to_a(push_swap);
 }

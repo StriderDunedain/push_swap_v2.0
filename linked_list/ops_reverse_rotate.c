@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ops_reverse_rotate.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 00:00:00 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:24:39 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "linked_list.h"
 
-void	rra(t_ps *ps)
+void	rra(t_info *push_swap)
 {
-	reverse_rotate_nodes(&ps->a, &ps->a_tail);
-	record_op(ps, RRA);
+	reverse_rotate_nodes(&push_swap->a, &push_swap->tail_a);
+	record_op(push_swap, RRA);
 }
 
-void	rrb(t_ps *ps)
+void	rrb(t_info *push_swap)
 {
-	reverse_rotate_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, RRB);
+	reverse_rotate_nodes(&push_swap->b, &push_swap->tail_b);
+	record_op(push_swap, RRB);
 }
 
-void	rrr(t_ps *ps)
+void	rrr(t_info *push_swap)
 {
-	reverse_rotate_nodes(&ps->a, &ps->a_tail);
-	reverse_rotate_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, RRR);
+	reverse_rotate_nodes(&push_swap->a, &push_swap->tail_a);
+	reverse_rotate_nodes(&push_swap->b, &push_swap->tail_b);
+	record_op(push_swap, RRR);
 }

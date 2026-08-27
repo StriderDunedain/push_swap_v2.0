@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ops_swap.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 11:47:13 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 12:14:46 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:24:39 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "linked_list.h"
 
-void	sa(t_ps *ps)
+void	sa(t_info *push_swap)
 {
-	swap_top_two_nodes(&ps->a, &ps->a_tail);
-	record_op(ps, SA);
+	swap_top_two_nodes(&push_swap->a, &push_swap->tail_a);
+	record_op(push_swap, SA);
 }
 
-void	sb(t_ps *ps)
+void	sb(t_info *push_swap)
 {
-	swap_top_two_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, SB);
+	swap_top_two_nodes(&push_swap->b, &push_swap->tail_b);
+	record_op(push_swap, SB);
 }
 
-void	ss(t_ps *ps)
+void	ss(t_info *push_swap)
 {
-	swap_top_two_nodes(&ps->a, &ps->a_tail);
-	swap_top_two_nodes(&ps->b, &ps->b_tail);
-	record_op(ps, SS);
+	swap_top_two_nodes(&push_swap->a, &push_swap->tail_a);
+	swap_top_two_nodes(&push_swap->b, &push_swap->tail_b);
+	record_op(push_swap, SS);
 }

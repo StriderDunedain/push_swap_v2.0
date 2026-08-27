@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 01:03:58 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/17 21:47:34 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:27:47 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@
 # include "types.h"
 # include "utils.h"
 
-# define BENCH_FLAG		"--bench"
+# define BENCH_FLAG		"--bench_set"
 
-# define PS_ERROR_MSG "Error\n"
+# define ERROR "Error\n"
 
-void	print_bench(t_ps *ps);
-int		fail(t_ps *ps);
+void	display_bench(t_info *push_swap);
+int		fail(t_info *push_swap);
 
 #endif

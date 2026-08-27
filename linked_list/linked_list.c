@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   linked_list.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 10:55:06 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 12:16:03 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:25:11 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,16 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-void	record_op(t_ps *ps, t_op op)
+void	record_op(t_info *push_swap, t_op op)
 {
 	const t_op_info	*info;
 
 	info = operation_info(op);
 	if (!info)
 		return ;
-	ps->ops[op]++;
-	ps->ops[OPS_TOTAL]++;
-	if (!ps->checker_mode)
+	push_swap->ops[op]++;
+	push_swap->ops[OPS_TOTAL]++;
+	if (!push_swap->checker_enabled)
 		ft_printf(STDOUT_FILENO, "%s\n", info->string);
 }
 
@@ -56,24 +56,24 @@ static t_node	*new_node(int value)
 	return (node);
 }
 
-bool	add_to_stack(t_ps *ps, int value)
+bool	add_to_stack(t_info *push_swap, int value)
 {
 	t_node	*node;
 
-	if (has_duplicate(ps->a, value))
+	if (has_duplicate(push_swap->a, value))
 		return (false);
 	node = new_node(value);
 	if (!node)
 		return (false);
-	if (!ps->a)
+	if (!push_swap->a)
 	{
-		ps->a = node;
-		ps->a_tail = node;
+		push_swap->a = node;
+		push_swap->tail_a = node;
 	}
 	else
 	{
-		ps->a_tail->next = node;
-		ps->a_tail = node;
+		push_swap->tail_a->next = node;
+		push_swap->tail_a = node;
 	}
 	return (true);
 }

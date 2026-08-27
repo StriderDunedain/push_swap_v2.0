@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/17 22:02:19 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:32:06 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ const t_strategy_table	*strategy_table(void)
 	{"--adaptive", "Adaptive", NULL, NULL, true}
 	};
 	static const t_strategy_table	table = {
-		.items = entries,
-		.length = sizeof(entries) / sizeof(entries[0])
+		entries,
+		sizeof(entries) / sizeof(entries[0])
 	};
 
 	return (&table);
@@ -44,15 +44,13 @@ static const t_strategy_info	*lookup_strategy(const char *flag)
 	return (NULL);
 }
 
-bool	set_strategy_from_flag(t_ps *ps, const char *flag)
+bool	set_strategy_from_flag(t_info *push_swap, const char *flag)
 {
 	const t_strategy_info	*strategy;
 
-	if (!flag)
-		return (false);
 	strategy = lookup_strategy(flag);
-	if (!strategy || ps->strategy_info.flag)
+	if (!strategy || push_swap->strategy_info.flag)
 		return (false);
-	ps->strategy_info = *strategy;
+	push_swap->strategy_info = *strategy;
 	return (true);
 }

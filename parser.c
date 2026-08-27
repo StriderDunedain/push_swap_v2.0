@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 03:09:39 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 11:24:33 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:35:05 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static bool	parse_flags(t_ps *ps, const char *value)
+static bool	parse_flags(t_info *push_swap, const char *value)
 {
-	if (ps->checker_mode)
+	if (push_swap->checker_enabled)
 		return (false);
 	if (ft_strcmp(value, BENCH_FLAG) == 0)
 	{
-		if (ps->bench)
+		if (push_swap->bench_set)
 			return (false);
-		ps->bench = true;
+		push_swap->bench_set = true;
 		return (true);
 	}
-	return (set_strategy_from_flag(ps, value));
+	return (set_strategy_from_flag(push_swap, value));
 }
 
-static bool	parse_value(t_ps *ps, const char *value)
+static bool	parse_value(t_info *push_swap, const char *value)
 {
 	long	n;
 
@@ -34,32 +34,29 @@ static bool	parse_value(t_ps *ps, const char *value)
 	{
 		if (!ft_atol(value, &n) || n < INT_MIN || n > INT_MAX)
 			return (false);
-		return (add_to_stack(ps, (int)n));
+		return (add_to_stack(push_swap, (int)n));
 	}
-	return (parse_flags(ps, value));
+	return (parse_flags(push_swap, value));
 }
 
-static bool	arg_has_whitespace(const char *argument)
+static bool	has_spaces(const char *arg)
 {
-	while (*argument)
-	{
-		if (ft_isspace(*argument))
+	while (*arg)
+		if (ft_isspace(*arg++))
 			return (true);
-		++argument;
-	}
 	return (false);
 }
 
-bool	parse(t_ps *ps, int argc, const char **argv)
+bool	parse_input(t_info *push_swap, int argc, const char **argv)
 {
 	int		i;
 
 	i = 1;
 	while (i < argc)
 	{
-		if (!argv[i][0] || arg_has_whitespace(argv[i]))
+		if (!argv[i][0] || has_spaces(argv[i]))
 			return (false);
-		if (!parse_value(ps, argv[i]))
+		if (!parse_value(push_swap, argv[i]))
 			return (false);
 		++i;
 	}

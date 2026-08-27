@@ -28,7 +28,7 @@ typedef struct s_strategy_table
 The rest of the program only needs to select a strategy and run:
 
 ```c
-strategy->sort(ps);
+strategy->sort(push_swap);
 ```
 
 This keeps algorithm selection separate from implementation and makes strategies easy to add, replace and benchmark.
@@ -56,11 +56,11 @@ Or choose explicitly:
 ## Benchmarking
 
 ```bash
-./push_swap --bench 4 8 1 6 2
-./push_swap --complex --bench 4 8 1 6 2
+./push_swap --bench_set 4 8 1 6 2
+./push_swap --complex --bench_set 4 8 1 6 2
 ```
 
-Bench mode reports the selected strategy, input disorder, total operation count and per-operation statistics.
+bench_set mode reports the selected strategy, input disorder, total operation count and per-operation statistics.
 
 This makes strategies directly comparable on the same input.
 
@@ -96,7 +96,7 @@ Strategies are stored as `items + length`, with no sentinel value.
 Combined with function-pointer dispatch:
 
 ```c
-strategy->sort(ps);
+strategy->sort(push_swap);
 ```
 
 this keeps strategy-specific logic out of the rest of the program.

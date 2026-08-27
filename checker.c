@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 00:00:00 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/17 21:48:43 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:40:44 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void	strip_newline(char *line)
 		line[length - 1] = '\0';
 }
 
-static bool	execute_op(t_ps *ps, char *line)
+static bool	execute_op(t_info *push_swap, char *line)
 {
 	const t_op_table	*table;
 	size_t				i;
@@ -37,7 +37,7 @@ static bool	execute_op(t_ps *ps, char *line)
 	{
 		if (ft_strcmp(line, table->items[i].string) == 0)
 		{
-			table->items[i].function(ps);
+			table->items[i].function(push_swap);
 			return (true);
 		}
 		++i;
@@ -45,14 +45,14 @@ static bool	execute_op(t_ps *ps, char *line)
 	return (false);
 }
 
-static bool	read_operations(t_ps *ps)
+static bool	read_operations(t_info *push_swap)
 {
 	char	*line;
 
 	line = get_next_line(STDIN_FILENO);
 	while (line)
 	{
-		if (!execute_op(ps, line))
+		if (!execute_op(push_swap, line))
 		{
 			free(line);
 			return (false);
@@ -65,18 +65,17 @@ static bool	read_operations(t_ps *ps)
 
 int	main(int argc, const char **argv)
 {
-	t_ps	ps;
+	t_info	push_swap;
 
-	ft_bzero(&ps, sizeof(ps));
-	ps.checker_mode = true;
-	if (argc < 2 || !parse(&ps, argc, argv))
-		return (fail(&ps));
-	if (!read_operations(&ps))
-		return (fail(&ps));
-	if (is_sorted(ps.a) && !ps.b)
+	ft_bzero(&push_swap, sizeof(push_swap));
+	push_swap.checker_enabled = true;
+	if (argc < 2 || !parse_input(&push_swap, argc, argv))
+		return (fail(&push_swap));
+	if (!read_operations(&push_swap))
+		return (fail(&push_swap));
+	if (is_sorted(push_swap.a) && !push_swap.b)
 		ft_printf(STDOUT_FILENO, "OK\n");
 	else
 		ft_printf(STDOUT_FILENO, "KO\n");
-	free_lists(&ps);
-	return (0);
+	free_lists(&push_swap);
 }

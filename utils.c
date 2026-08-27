@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtrukhin <mtrukhin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 03:54:09 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/07/28 11:46:29 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:27:31 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,14 @@ bool	is_sorted(t_node *a)
 	return (true);
 }
 
-void	free_lists(t_ps *ps)
+void	free_lists(t_info *push_swap)
 {
-	free_lst(ps->a);
-	free_lst(ps->b);
-	ps->a = NULL;
-	ps->a_tail = NULL;
-	ps->b = NULL;
-	ps->b_tail = NULL;
-}
-
-void	print_error(void)
-{
-	ft_printf(STDERR_FILENO, PS_ERROR_MSG);
+	free_lst(push_swap->a);
+	free_lst(push_swap->b);
+	push_swap->a = NULL;
+	push_swap->tail_a = NULL;
+	push_swap->b = NULL;
+	push_swap->tail_b = NULL;
 }
 
 void	ft_bzero(void *s, size_t n)

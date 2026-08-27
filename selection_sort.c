@@ -6,7 +6,7 @@
 /*   By: mtrukhin <eldritch.gato@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 05:17:33 by mtrukhin          #+#    #+#             */
-/*   Updated: 2026/08/12 05:17:34 by mtrukhin         ###   ########.fr       */
+/*   Updated: 2026/08/27 13:19:49 by mtrukhin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,30 +26,30 @@ static int	position_of_rank(t_node *stack, int rank)
 	return (position);
 }
 
-void	selection_sort(t_ps *ps)
+void	selection_sort(t_info *push_swap)
 {
 	int	size;
 	int	rank;
 	int	position;
 
-	assign_ranks(ps->a);
-	size = stack_size(ps->a);
+	assign_ranks(push_swap->a);
+	size = stack_size(push_swap->a);
 	rank = 0;
 	while (rank < size)
 	{
-		position = position_of_rank(ps->a, rank);
-		if (position <= stack_size(ps->a) / 2)
+		position = position_of_rank(push_swap->a, rank);
+		if (position <= stack_size(push_swap->a) / 2)
 			while (position-- > 0)
-				ra(ps);
+				ra(push_swap);
 		else
 		{
-			position = stack_size(ps->a) - position;
+			position = stack_size(push_swap->a) - position;
 			while (position-- > 0)
-				rra(ps);
+				rra(push_swap);
 		}
-		pb(ps);
+		pb(push_swap);
 		++rank;
 	}
-	while (ps->b)
-		pa(ps);
+	while (push_swap->b)
+		pa(push_swap);
 }
