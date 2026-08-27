@@ -56,11 +56,11 @@ Or choose explicitly:
 ## Benchmarking
 
 ```bash
-./push_swap --bench_set 4 8 1 6 2
-./push_swap --complex --bench_set 4 8 1 6 2
+./push_swap --bench 4 8 1 6 2
+./push_swap --complex --bench 4 8 1 6 2
 ```
 
-bench_set mode reports the selected strategy, input disorder, total operation count and per-operation statistics.
+bench mode reports the selected strategy, input disorder, total operation count and per-operation statistics.
 
 This makes strategies directly comparable on the same input.
 

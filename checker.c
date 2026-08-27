@@ -68,8 +68,10 @@ int	main(int argc, const char **argv)
 	t_info	push_swap;
 
 	ft_bzero(&push_swap, sizeof(push_swap));
+	if (argc < 2)
+		return (0);
 	push_swap.checker_enabled = true;
-	if (argc < 2 || !parse_input(&push_swap, argc, argv))
+	if (!parse_input(&push_swap, argc, argv))
 		return (fail(&push_swap));
 	if (!read_operations(&push_swap))
 		return (fail(&push_swap));

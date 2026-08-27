@@ -24,7 +24,7 @@
 # include "types.h"
 # include "utils.h"
 
-# define BENCH_FLAG		"--bench_set"
+# define BENCH_FLAG		"--bench"
 
 # define ERROR "Error\n"
 

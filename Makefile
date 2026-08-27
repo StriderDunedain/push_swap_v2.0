@@ -39,6 +39,8 @@ all: $(NAME)
 checker: $(CHECKER_OBJ)
 	$(CC) $(CFLAGS) $(CHECKER_OBJ) -o $(CHECKER)
 
+bonus: checker
+
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
@@ -57,6 +59,6 @@ compiledb:
 	$(MAKE) fclean
 	compiledb -n make
 
-.PHONY: all checker clean fclean re compiledb
+.PHONY: all checker bonus clean fclean re compiledb
 
 -include $(DEP) $(CHECKER_OBJ:.o=.d)
